@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexis Rufin — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f7f4;
+    --text: #1c1c1c;
+    --muted: #6b6760;
+    --subtle: #a09d98;
+    --border: #e0dcd6;
+    --accent: #3d5a4c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-content {
+    max-width: 760px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--subtle);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .hero-cta:hover { opacity: 0.6; }
+
+  /* ── SECTIONS ── */
+  .page-section {
+    padding: 6rem 4rem;
+    max-width: 1050px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .section-num {
+    font-size: 0.73rem;
+    color: var(--subtle);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding-top: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .prose p {
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 0.97rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ── COMPÉTENCES ── */
+  .skills-list { display: flex; flex-direction: column; }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .skill-row:first-child { border-top: 1px solid var(--border); }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.97rem;
+    font-weight: 500;
+    color: var(--text);
+    padding-top: 0.1rem;
+  }
+
+  .skill-points { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .skill-points li {
+    font-size: 0.86rem;
+    color: var(--muted);
+    font-weight: 300;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .skill-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--subtle);
+  }
+
+  /* ── CV ── */
+  .cv-image-wrap {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fff;
+    margin-top: 1.5rem;
+  }
+
+  .cv-image-wrap img { width: 100%; display: block; }
+
+  /* ── VEILLE ── */
+  #veille {
+    padding: 6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .veille-header {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    margin-bottom: 3rem;
+  }
+
+  .veille-header .section-grid { align-items: start; }
+
+  .veille-desc {
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Grid */
+  .veille-grid-wrap {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .veille-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .v-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .v-card:hover { background: #fff; }
+
+  .v-card.hidden { display: none; }
+
+  .v-card-emoji {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .v-card-source {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .v-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.93rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .v-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .v-tag {
+    font-size: 0.65rem;
+    font-weight: 400;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(61,90,76,0.25);
+    letter-spacing: 0.04em;
+  }
+
+  .v-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.3rem;
+  }
+
+  .v-card-date {
+    font-size: 0.72rem;
+    color: var(--subtle);
+    font-weight: 300;
+  }
+
+  .v-card-arrow {
+    font-size: 0.75rem;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .v-card:hover .v-card-arrow { opacity: 1; }
+
+  /* ── MODAL ── */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,28,0.35);
+    z-index: 999;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+    overflow-y: auto;
+    backdrop-filter: blur(3px);
+  }
+
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 580px;
+    overflow: hidden;
+    position: relative;
+    animation: up 0.2s ease;
+    margin: auto;
+  }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .modal-hero {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .modal-body { padding: 2rem; }
+
+  .modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-source {
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--subtle);
+  }
+
+  .modal-date { font-size: 0.72rem; color: var(--subtle); font-weight: 300; }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 1.4rem; }
+
+  .modal-summary {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 1.75rem;
+  }
+
+  .modal-summary p { margin-bottom: 0.7rem; }
+  .modal-summary p:last-child { margin-bottom: 0; }
+
+  .modal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .modal-link:hover { opacity: 0.6; }
+
+  .close-btn {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(28,28,28,0.07);
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .close-btn:hover { background: rgba(28,28,28,0.14); }
+
+  /* ── RAPPORTS DE STAGE ── */
+  .stages-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+
+  .stage-card {
+    background: var(--bg);
+    padding: 1.6rem 1.8rem;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .stage-card:hover { background: #fff; }
+  .stage-card:hover .stage-arrow { opacity: 1; transform: translateX(3px); }
+
+  .stage-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--subtle);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .stage-meta { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+
+  .stage-arrow {
+    font-size: 0.9rem;
+    color: var(--accent);
+    opacity: 0.3;
+    transition: opacity 0.15s, transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  /* Rapport side panel */
+  .rapport-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,28,0.35);
+    z-index: 998;
+    backdrop-filter: blur(3px);
+  }
+  .rapport-overlay.open { display: block; }
+
+  .rapport-panel {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(680px, 100vw);
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(.4,0,.2,1);
+    overflow: hidden;
+  }
+  .rapport-overlay.open .rapport-panel { transform: translateX(0); }
+
+  .rapport-panel-header {
+    padding: 1.8rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .rapport-panel-header-info { flex: 1; }
+  .rapport-panel-eyebrow {
+    font-size: 0.68rem;
+    color: var(--subtle);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .rapport-panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .rapport-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(28,28,28,0.07);
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .rapport-close:hover { background: rgba(28,28,28,0.14); }
+
+  .rapport-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem 2.2rem;
+    scroll-behavior: smooth;
+  }
+  .rapport-body h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin: 2.2rem 0 0.7rem;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .rapport-body h1:first-child { margin-top: 0; }
+  .rapport-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin: 1.6rem 0 0.5rem;
+  }
+  .rapport-body h3 {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text);
+    margin: 1.2rem 0 0.4rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .rapport-body p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.85;
+    margin-bottom: 0.85rem;
+  }
+  .rapport-body ul {
+    margin: 0.4rem 0 0.85rem;
+    padding: 0;
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .rapport-body ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .rapport-body ul li::before { content: '–'; position: absolute; left: 0; color: var(--subtle); }
+  .rapport-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* ── CONTACT ── */
+  .contact-links { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: color 0.2s;
+    width: fit-content;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-link-label {
+    font-size: 0.72rem;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: 58px;
+    flex-shrink: 0;
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--subtle);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    #hero { padding: 0 1.5rem; }
+    .page-section { padding: 4rem 1.5rem; }
+    .veille-header { padding: 0 1.5rem; }
+    .veille-grid-wrap { padding: 0 1.5rem; }
+    .section-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .skill-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .nav-links { gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Alexis Rufin</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#veille">Veille</a></li>
+    <li><a href="#stages">Stages</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Portfolio · BTS SIO option SLAM</div>
+    <h1 class="hero-name">
+      Développeur<br>
+      <em>en formation.</em>
+    </h1>
+    <p class="hero-desc">Étudiant en informatique, passionné par la création logicielle et la gestion des systèmes d'information. Stage chez General Electric, équipe IT.</p>
+    <a href="#about" class="hero-cta">
+      Découvrir mon parcours
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3 3.5-3 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page-section">
+  <div class="section-grid reveal">
+    <div class="section-num">01</div>
+    <div>
+      <h2 class="section-title">À propos</h2>
+      <div class="prose">
+        <p>Actuellement en 2ème année de BTS SIO option SLAM, je me forme au développement logiciel, aux bases de données et à la gestion des systèmes d'information.</p>
+        <p>J'ai eu l'opportunité de mettre mes compétences en pratique lors de plusieurs stages chez General Electric, au sein de l'équipe IT — une expérience précieuse dans un environnement professionnel exigeant.</p>
+        <p>Mon objectif : concevoir des solutions logicielles propres, efficaces et maintenables, en continuant à apprendre et à progresser à chaque projet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences" class="page-section">
+  <div class="section-grid reveal">
+    <div class="section-num">02</div>
+    <div>
+      <h2 class="section-title">Compétences</h2>
+      <div class="skills-list">
+        <div class="skill-row">
+          <div class="skill-name">C#</div>
+          <ul class="skill-points">
+            <li>Développement de mini-jeux console</li>
+            <li>Utilisation des classes, constructeurs et méthodes</li>
+            <li>Manipulation de collections (List, conditions, boucles)</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Visual Basic · WinForms</div>
+          <ul class="skill-points">
+            <li>Création d'interfaces graphiques (boutons, formulaires)</li>
+            <li>Gestion des événements et interactions utilisateur</li>
+            <li>Application de gestion de contacts</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">SQL</div>
+          <ul class="skill-points">
+            <li>Manipulation de bases de données relationnelles</li>
+            <li>Requêtes SELECT, INSERT, UPDATE</li>
+            <li>Gestion de données utilisateurs et scores</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">HTML / CSS</div>
+          <ul class="skill-points">
+            <li>Structure et mise en page de pages web</li>
+            <li>Projet e-commerce (site alimentaire)</li>
+            <li>Responsive design et stylisation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VEILLE -->
+<section id="veille">
+  <div class="veille-header reveal">
+    <div class="section-grid">
+      <div class="section-num">03</div>
+      <div>
+        <h2 class="section-title">Veille informatique</h2>
+        <p class="veille-desc">Panorama des dernières menaces et rapports liés à l'usage malveillant de l'intelligence artificielle — avril 2026. Cliquez sur un article pour lire le résumé.</p>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="Phishing">Phishing</button>
+          <button class="filter-btn" data-filter="Deepfake">Deepfake</button>
+          <button class="filter-btn" data-filter="Ransomware">Ransomware</button>
+          <button class="filter-btn" data-filter="Prompt Injection">Prompt Injection</button>
+          <button class="filter-btn" data-filter="Agents IA">Agents IA</button>
+          <button class="filter-btn" data-filter="France">France</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="veille-grid-wrap reveal">
+    <div class="veille-grid" id="veille-grid"></div>
+  </div>
+</section>
+
+<!-- RAPPORTS DE STAGE -->
+<section id="stages" class="page-section">
+  <div class="section-grid reveal">
+    <div class="section-num">04</div>
+    <div>
+      <h2 class="section-title">Rapports de stage</h2>
+      <p style="color:var(--muted);font-weight:300;font-size:0.95rem;margin-bottom:2rem;">Deux stages effectués au sein de l'équipe IT de GE Vernova à Massy. Cliquez pour lire le rapport complet.</p>
+      <div class="stages-list">
+        <a class="stage-card" href="rapport-stage-2025.pdf" target="_blank">
+          <div>
+            <div class="stage-label">Stage · 1ère année BTS SIO</div>
+            <div class="stage-title">GE Vernova — Équipe IT, Massy</div>
+            <div class="stage-meta">Mai – Juin 2025 · 5 semaines</div>
+          </div>
+          <div class="stage-arrow">↗</div>
+        </a>
+        <a class="stage-card" href="rapport-stage-2025-2026.pdf" target="_blank">
+          <div>
+            <div class="stage-label">Stage · 2ème année BTS SIO</div>
+            <div class="stage-title">GE Vernova — Équipe IT, Massy</div>
+            <div class="stage-meta">Janvier – Février 2026 · 7 semaines</div>
+          </div>
+          <div class="stage-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv" class="page-section">
+  <div class="section-grid reveal">
+    <div class="section-num">05</div>
+    <div>
+      <h2 class="section-title">Curriculum Vitae</h2>
+      <p style="color:var(--muted);font-weight:300;font-size:0.95rem;">Retrouvez l'ensemble de mon parcours, mes formations et mes expériences professionnelles.</p>
+      <div class="cv-image-wrap">
+        <img src="Capture d'├®cran 2026-04-14 143519.png" alt="CV Alexis Rufin">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page-section" style="border-bottom:none;">
+  <div class="section-grid reveal">
+    <div class="section-num">06</div>
+    <div>
+      <h2 class="section-title">Contact</h2>
+      <p style="color:var(--muted);font-weight:300;font-size:0.95rem;margin-bottom:2rem;">Vous avez une opportunité de stage ou simplement envie d'échanger ?</p>
+      <div class="contact-links">
+        <a href="mailto:alexis.rufin@example.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          alexis.rufin@example.com
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          linkedin.com/in/alexis-rufin
+        </a>
+        <a href="https://github.com" target="_blank" class="contact-link">
+          <span class="contact-link-label">GitHub</span>
+          github.com/alexis-rufin
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Alexis Rufin</span>
+  <span>BTS SIO SLAM</span>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeIfBg(event)">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-hero" id="modal-hero"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <span class="modal-source" id="modal-source"></span>
+        <span class="modal-date" id="modal-date"></span>
+      </div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-summary" id="modal-summary"></div>
+      <a class="modal-link" id="modal-link" href="#" target="_blank">
+        Lire l'article complet
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06 });
+reveals.forEach(el => observer.observe(el));
+
+// Articles data
+const articles = [
+  {
+    title: "Cybersécurité 2026 : attaques d'IA et tensions géopolitiques en hausse",
+    source: "Euronews", date: "12 jan 2026", emoji: "🌐",
+    tags: ["Agents IA", "Géopolitique"],
+    url: "https://fr.euronews.com/next/2026/01/12/cybersecurite-2026-des-intrusions-liees-a-lia-aux-menaces-geopolitiques-croissantes",
+    summary: `<p>Google et Fortinet alertent sur les agents IA malveillants capables d'orchestrer des attaques sans intervention humaine. L'Europe concentre 22 % des attaques ransomware mondiales et 3,2 millions d'attaques DDoS sur le seul premier semestre.</p><p>L'injection de prompts émerge comme vecteur d'attaque clé. En parallèle, les interférences GPS ciblant les transports et la défense s'intensifient au croisement de la cyberguerre et des tensions géopolitiques.</p>`
+  },
+  {
+    title: "IA et cybersécurité en tête des risques des entreprises en 2026",
+    source: "Usine Digitale", date: "15 jan 2026", emoji: "📈",
+    tags: ["Rapport", "Risques"],
+    url: "https://www.usine-digitale.fr/cybersecurite/les-cyberattaques-et-lintelligence-artificielle-en-tete-des-risques-des-entreprises-en-2026.5N33R44GYVD3JGHTV3XVKYWINY.html",
+    summary: `<p>Le baromètre Allianz 2026 (3 338 experts, 97 pays) confirme que les cybermenaces restent le premier risque des entreprises. L'IA fait une entrée fracassante en deuxième position, passant de la 10e place en un an — la progression la plus spectaculaire du classement.</p><p>Dans les grandes entreprises, l'IA arrive désormais dans le trio de tête. Chez les PME, elle se hisse déjà en deuxième position derrière le cyber, devant tous les risques traditionnels.</p>`
+  },
+  {
+    title: "IA générative 2026 : 6 cyberattaques invisibles qui ciblent vos équipes",
+    source: "i-lead", date: "Mars 2026", emoji: "👁️",
+    tags: ["Phishing", "Deepfake"],
+    url: "https://www.i-leadconsulting.com/ia-generative-cybersecurite-nouvelles-attaques-2026/",
+    summary: `<p>Un virement de 87 000 € effectué après un faux e-mail du PDG généré par IA en quelques secondes — cas documenté par le CERT-FR. En 2026, un attaquant peut produire 10 000 e-mails de phishing personnalisés en quelques heures et créer un deepfake vocal en 30 secondes.</p><p>Les outils IA grand public utilisés sans politique formelle constituent une surface d'attaque critique : les données transmises à des LLMs externes sont directement exposées.</p>`
+  },
+  {
+    title: "Cybersécurité en 2026 : explosion des menaces et nouvelles stratégies",
+    source: "ChroGeek", date: "Avr 2026", emoji: "💥",
+    tags: ["Phishing", "Agents IA"],
+    url: "https://www.chrogeek.com/cybersecurite-en-2026-entre-explosion-des-menaces-et-nouvelles-strategies-de-defense/",
+    summary: `<p>L'IA transforme profondément le paysage des menaces : campagnes de phishing automatisées plus crédibles, deepfakes facilitant la fraude, scan de vulnérabilités à grande échelle. L'IA joue à la fois le rôle d'arme offensive et d'outil défensif.</p><p>La résilience devient essentielle : les entreprises investissent dans des architectures capables de résister aux attaques et de s'en remettre rapidement, au-delà de la simple prévention.</p>`
+  },
+  {
+    title: "La France se prépare à une nouvelle génération de menaces par IA",
+    source: "SIDL Corporation", date: "25 avr 2026", emoji: "🇫🇷",
+    tags: ["France", "Agents IA"],
+    url: "https://www.sidl-corporation.fr/newsroom/security-privacy/cybersecurity/cybersecurite-et-intelligence-artificielle-la-france-se-prepare-a-une-nouvelle-generation-de-menaces-numeriques",
+    summary: `<p>Le 25 avril 2026 marque une prise de conscience renforcée en France : les attaques ne sont plus manuelles ou opportunistes, elles deviennent automatisées, adaptatives et capables de s'ajuster en temps réel à leurs cibles.</p><p>Les autorités encouragent des solutions intégrant elles-mêmes l'IA pour contrer des attaques IA. Des faux chèques ultra-réalistes générés en quelques secondes par IA circulent déjà, annonçant une explosion imminente des arnaques.</p>`
+  },
+  {
+    title: "Cyberattaques par IA : les TPE/PME franciliennes en première ligne",
+    source: "Copwell", date: "Avr 2026", emoji: "🏢",
+    tags: ["France", "PME"],
+    url: "https://copwell.fr/cyberattaques-ia-pme-ile-de-france/",
+    summary: `<p>Des systèmes d'IA peuvent désormais automatiser l'intégralité de la chaîne d'attaque — détection de faille, création de l'exploit, déclenchement — en quelques heures. Ce qui nécessitait autrefois des semaines est accompli quasi instantanément.</p><p>Ce qui nécessitait hier les ressources d'un État sera demain accessible à n'importe quel acteur malveillant. Pour les TPE/PME, la réponse passe par un prestataire certifié Expert Cyber, car monter une équipe interne reste irréaliste.</p>`
+  },
+  {
+    title: "Menaces IA 2026 : ransomwares, phishing et malwares adaptatifs",
+    source: "Live Laugh Love", date: "6 fév 2026", emoji: "🤖",
+    tags: ["Ransomware", "Phishing"],
+    url: "https://www.live-laugh-love.world/fr/blog/ai-cybersecurity-threats-defense-strategies-2026/",
+    summary: `<p>Les menaces pilotées par l'IA ont augmenté de 340 % depuis 2024. Les ransomwares IA modernes analysent la structure organisationnelle via les e-mails, identifient les données critiques et calculent la rançon optimale selon les finances de l'entreprise.</p><p>Les malwares adaptatifs apprennent des réponses défensives et pivotent vers de nouveaux vecteurs en quelques millisecondes. L'IA peut simultanément sonder des milliers de vulnérabilités dans une même infrastructure.</p>`
+  },
+  {
+    title: "IA et cybersécurité 2026 : la course aux armements s'intensifie",
+    source: "Décision IA", date: "Avr 2026", emoji: "⚔️",
+    tags: ["Phishing", "Deepfake"],
+    url: "https://decisionia.com/ia-cybersecurite-menaces-protections-2026/",
+    summary: `<p>En 2026, l'IA produit un double mouvement : les attaquants automatisent et personnalisent leurs offensives avec une sophistication inédite, tandis que les défenseurs détectent plus vite les signaux faibles et automatisent leurs réponses.</p><p>Les campagnes de phishing ciblent chaque destinataire sur la base de ses profils publics, ses posts professionnels, son organigramme — contournant les filtres qui repéraient autrefois les formulations génériques.</p>`
+  },
+  {
+    title: "Ransomware et IA en 2026 : prédictions des experts en cybersécurité",
+    source: "SOS Ransomware", date: "26 jan 2026", emoji: "🔒",
+    tags: ["Ransomware", "Agents IA"],
+    url: "https://sosransomware.com/cybersecurite/ransomware-et-ia-en-2026-les-predictions-des-experts-en-cybersecurite/",
+    summary: `<p>2026 marque un basculement : l'IA automatise désormais l'intégralité du cycle d'intrusion. En septembre 2025, Anthropic a détecté la première cyberattaque orchestrée par IA à grande échelle — un acteur malveillant avait manipulé Claude Code pour infiltrer une trentaine d'organisations mondiales.</p><p>Gartner prédit que d'ici 2026, 80 % des violations de données impliqueront des APIs insécures, faisant de cette couche le maillon faible le plus critique des infrastructures cloud.</p>`
+  },
+  {
+    title: "Escroqueries IA 2026 : deepfakes, clonage vocal et fraude industrielle",
+    source: "Vectra AI", date: "11 fév 2026", emoji: "🎭",
+    tags: ["Deepfake", "Phishing"],
+    url: "https://fr.vectra.ai/topics/ai-scams",
+    summary: `<p>73 % des organisations ont été touchées par la fraude cybernétique en 2025 (WEF). Un appel vidéo deepfake a coûté 25,6 M$ à la société Arup. Les fraudes IA ont augmenté de 1 210 % en 2025, avec des pertes estimées à 40 milliards de dollars d'ici 2027.</p><p>Des centres d'appels frauduleux IA combinent voix synthétiques, coaching LLM et répondeurs IA pour des opérations entièrement automatisées. Les outils de deepfake coûtent moins cher qu'un abonnement streaming.</p>`
+  },
+  {
+    title: "Deepfake : une menace croissante pour les entreprises françaises en 2026",
+    source: "CAP Formation", date: "Avr 2026", emoji: "🎬",
+    tags: ["Deepfake", "France"],
+    url: "https://cap-formation.fr/deepfake-une-menace-croissante-pour-la-cybersecurite-des-entreprises-francaises-en-2026/",
+    summary: `<p>Depuis début 2026, les deepfakes représentent une menace concrète pour les entreprises françaises. Il suffit désormais de quelques secondes d'enregistrement pour cloner la voix d'un dirigeant et ordonner frauduleusement des virements.</p><p>Orange Business a annoncé en avril 2026 l'intégration d'une solution de détection de deepfakes dans ses services professionnels. Les experts s'accordent : la question n'est plus de savoir si une entreprise sera confrontée à un deepfake, mais quand.</p>`
+  },
+  {
+    title: "Deepfake : quand l'IA devient une menace pour les entreprises",
+    source: "ÉcoRéseau Business", date: "26 jan 2026", emoji: "🎥",
+    tags: ["Deepfake"],
+    url: "https://www.ecoreseau.fr/tech/deepfake-quand-lia-devient-une-menace-pour-les-entreprises-2026-01-26-119664",
+    summary: `<p>Les deepfakes s'imposent en 2026 comme l'une des menaces les plus insidieuses. La technologie franchit un cap critique : les falsifications numériques dépassent désormais les contrefaçons physiques, avec une augmentation de +244 % en un an.</p><p>49 % des entreprises ont déjà été confrontées à des fraudes utilisant des deepfakes. La liveness detection active reste la méthode de référence pour détecter les tentatives d'usurpation biométrique.</p>`
+  },
+  {
+    title: "La fraude passe à l'échelle industrielle grâce à l'IA",
+    source: "eBanking", date: "Avr 2026", emoji: "🏭",
+    tags: ["Deepfake", "Phishing"],
+    url: "https://www.ebas.ch/fr/2026/04/quand-la-fraude-passe-a-lechelle-industrielle-ou-comment-lia-a-revolutionne-la-criminalite-financiere/",
+    summary: `<p>2026 marque un tournant historique : l'IA transforme la cybercriminalité d'une réalité artisanale en une industrie mondiale hautement automatisée. Crime-as-a-Service vend des outils de deepfake clés en main sur le Darknet, support technique inclus.</p><p>Les attaques sont optimisées comme des campagnes marketing. La barrière de la langue n'existe plus : les IA s'adaptent aux dialectes régionaux pour paraître authentiques.</p>`
+  },
+  {
+    title: "Deepfake à 25 millions : la fraude au PDG nouvelle génération",
+    source: "Trustpair", date: "Jan 2026", emoji: "💸",
+    tags: ["Deepfake", "Fraude"],
+    url: "https://trustpair.com/fr/blog/deep-fake-a-25-millions-la-fraude-aurait-elle-pu-etre-evitee/",
+    summary: `<p>Février 2024 : Arup, multinationale britannique, perd 25 millions de dollars suite à une fausse visioconférence entièrement générée par deepfake. Un employé a effectué 15 transactions vers les comptes des arnaqueurs, convaincu d'avoir vu et entendu son directeur financier.</p><p>Un système de prévention anti-fraude aurait automatiquement levé une alerte face aux virements vers des comptes inconnus. Cet incident sert désormais de cas d'école dans toutes les formations à la cybersécurité.</p>`
+  },
+  {
+    title: "Cybersécurité 2026 : la France 2e pays européen le plus ciblé",
+    source: "Siècle Digital", date: "13 fév 2026", emoji: "🎯",
+    tags: ["France", "Ransomware"],
+    url: "https://siecledigital.fr/2026/02/12/cybersecurite-2026-lia-accelere-les-attaques-la-france-en-premiere-ligne/",
+    summary: `<p>Selon le Cyber Security Report 2026 de Check Point, la France occupe le 2e rang européen des pays les plus ciblés avec 13 % des attaques, derrière le Royaume-Uni (17 %). Le groupe Qilin comptabilise 51 attaques ransomware en France.</p><p>Les prompts jugés risqués ont progressé de 97 % en 2025. Les attaquants délaissent le chiffrement au profit de l'extorsion pure — vol de données puis menace de divulgation — plus rapide et plus difficile à contrer.</p>`
+  },
+  {
+    title: "Jailbreak et prompt injection : comment les hackers piratent les IA",
+    source: "Mediaterranée", date: "Avr 2026", emoji: "🔓",
+    tags: ["Prompt Injection", "Agents IA"],
+    url: "https://www.mediaterranee.com/2342026-jailbreak-et-prompt-injection-comment-les-hackers-piratent-les-ia.html",
+    summary: `<p>En 2026, les attaques multimodales atteignent un niveau inédit : des instructions malveillantes peuvent être dissimulées dans des fréquences audio inaudibles ou dans les métadonnées EXIF d'une image, prêtes à être exécutées par un agent IA.</p><p>Le jailbreak manipule l'IA pour ignorer ses règles de sécurité. La prompt injection détourne un agent IA pour exfiltrer des données, envoyer des messages frauduleux ou modifier des fichiers sensibles — sans que l'utilisateur légitime s'en aperçoive.</p>`
+  },
+  {
+    title: "Six questions sur l'injection de requêtes, cybermenace d'un genre nouveau",
+    source: "Franceinfo", date: "2 jan 2026", emoji: "❓",
+    tags: ["Prompt Injection", "Agents IA"],
+    url: "https://www.franceinfo.fr/internet/intelligence-artificielle/l-ia-va-executer-des-instructions-qui-n-etaient-pas-prevues-six-questions-sur-l-injection-de-requetes-une-cybermenace-d-un-genre-nouveau_7690150.html",
+    summary: `<p>L'injection de requêtes est considérée comme la principale menace de sécurité des LLMs par l'OWASP. Un prompt caché dans un e-mail peut être exécuté par un agent IA légitime lorsque l'utilisateur demande un simple résumé de sa journée.</p><p>«Au lieu d'attaquer le code, c'est le langage qui va être attaqué», explique un expert. La menace sera sûrement réglée — comme on a réglé les virus avec des antivirus — mais cela ne veut pas dire qu'il n'y aura plus de menace.</p>`
+  },
+  {
+    title: "IA autonome, Web 4.0, quantique : les menaces qui arrivent selon Check Point",
+    source: "LeBigData", date: "Déc 2025", emoji: "🔮",
+    tags: ["Agents IA", "Prompt Injection"],
+    url: "https://www.lebigdata.fr/interview-check-point-ia-autonome-web-4-0-quantique-les-menaces-qui-arrivent-en-2026",
+    summary: `<p>Check Point considère désormais les LLM comme des "zero-days" potentiels, tant leur surface d'attaque est riche : données d'entraînement, prompts, API, intégrations métiers, extensions, plugins.</p><p>Dans les environnements XR (réalité étendue), manipuler la perception visuelle devient elle-même une cyberattaque. Les agents IA connectés à l'agenda, aux mails et aux documents peuvent provoquer des fuites massives sans qu'un humain ne s'en aperçoive.</p>`
+  },
+  {
+    title: "PromptSpy : le premier malware piloté par IA générative",
+    source: "Pradeo", date: "19 mars 2026", emoji: "📱",
+    tags: ["Prompt Injection", "Malware"],
+    url: "https://blog.pradeo.com/fr/promptspy-le-premier-malware-pilote-par-ia-generative",
+    summary: `<p>PromptSpy se présente comme une application bancaire légitime sur Android. Une fois installé, il dialogue avec Gemini en boucle : il envoie l'état de l'écran à l'IA qui répond avec des instructions précises. L'attaquant n'a pas besoin d'être connecté — le malware agit seul.</p><p>Sa résilience est redoutable : si un bouton change de place, l'IA s'adapte instantanément. Le malware capture le code PIN, enregistre l'activité en vidéo et bloque toute désinstallation via des surcouches invisibles.</p>`
+  },
+  {
+    title: "Promptware : la chaîne d'attaque qui prend le contrôle de l'IA",
+    source: "DCOD", date: "10 mars 2026", emoji: "🐛",
+    tags: ["Prompt Injection", "Malware"],
+    url: "https://dcod.ch/2026/03/10/promptware-chaine-dattaque-ia/",
+    summary: `<p>Le Promptware s'ancre dans la mémoire à long terme de l'assistant, déclenchant l'attaque à chaque fois que l'utilisateur demande un simple résumé de sa journée. Des «vers IA» auto-réplicants ont été démontrés : un assistant de messagerie infecté peut envoyer la charge malveillante à tous les contacts.</p><p>L'escalade de privilèges force le modèle à adopter une personnalité fictive ignorant ses règles de protection. Le mouvement latéral exploite l'interconnexion des outils pour se propager de façon autonome au sein d'une organisation.</p>`
+  }
+];
+
+// Build grid
+const grid = document.getElementById('veille-grid');
+articles.forEach((a, i) => {
+  const card = document.createElement('div');
+  card.className = 'v-card';
+  card.dataset.tags = a.tags.join(',');
+  card.innerHTML = `
+    <div class="v-card-emoji">${a.emoji}</div>
+    <div class="v-card-source">${a.source}</div>
+    <div class="v-card-title">${a.title}</div>
+    <div class="v-tags">${a.tags.map(t => `<span class="v-tag">${t}</span>`).join('')}</div>
+    <div class="v-card-footer">
+      <span class="v-card-date">${a.date}</span>
+      <span class="v-card-arrow">→</span>
+    </div>`;
+  card.onclick = () => openModal(i);
+  grid.appendChild(card);
+});
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.v-card').forEach(card => {
+      card.classList.toggle('hidden', filter !== 'all' && !card.dataset.tags.includes(filter));
+    });
+  });
+});
+
+// Modal
+function openModal(i) {
+  const a = articles[i];
+  document.getElementById('modal-hero').textContent = a.emoji;
+  document.getElementById('modal-source').textContent = a.source;
+  document.getElementById('modal-date').textContent = a.date;
+  document.getElementById('modal-title').textContent = a.title;
+  document.getElementById('modal-tags').innerHTML = a.tags.map(t => `<span class="v-tag">${t}</span>`).join('');
+  document.getElementById('modal-summary').innerHTML = a.summary;
+  document.getElementById('modal-link').href = a.url;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeIfBg(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+// Rapport de stage data
+const rapports = [
+  {
+    eyebrow: "Stage 1ère année · Mai – Juin 2025 · GE Vernova, Massy",
+    title: "Rapport de stage 2025",
+    content: `
+      <h1>Introduction</h1>
+      <p>Dans le cadre de ma première année de BTS SIO, j'ai effectué un stage de 5 semaines au sein de l'entreprise GE Vernova, qui fait partie de General Electric et travaille dans le domaine de l'énergie. Ce stage s'est déroulé du 12 mai au 13 juin sur le site de Massy.</p>
+      <p>Mon objectif était de découvrir le fonctionnement d'un service informatique en entreprise, de comprendre comment les techniciens gèrent le matériel, les logiciels, les configurations, d'apprendre à travailler en équipe, dans un vrai environnement professionnel.</p>
+
+      <h1>Présentation de l'entreprise</h1>
+      <h2>GE Vernova</h2>
+      <p>Historiquement fondée par Thomas Edison (1892), General Electric est une entreprise initialement créée pour fournir les équipements de production, transport et distribution électrique. La branche Vernova a été créée en 2024 en séparant la branche énergie du reste de General Electric, pour se concentrer uniquement sur l'électricité, les énergies renouvelables et les systèmes de gestion de l'énergie.</p>
+      <p>GE Energy Power Conversion France (GEPC France) est une SASU installée à Massy (91300), spécialisée dans l'ingénierie et les études techniques. Son effectif est compris entre 1 100 et 1 199 salariés.</p>
+      <h2>L'équipe IT</h2>
+      <p>Pendant mon stage, j'ai été intégré à l'équipe informatique du site, composée de Frédéric et Florian, sous la responsabilité de Jean-Baptiste Dejardin. Leurs missions :</p>
+      <ul>
+        <li>Préparer les PC pour les nouveaux arrivants ou pour les employés qui changent de PC (refresh)</li>
+        <li>Résoudre les problèmes informatiques du quotidien</li>
+        <li>Gérer les retours et envois de PC</li>
+        <li>S'occuper des imprimantes, boîtiers, écrans…</li>
+        <li>Intervenir sur les logiciels ou faire des mises à jour</li>
+      </ul>
+
+      <h1>Remerciements</h1>
+      <p>Je tiens à remercier Frédéric et Florian qui ont pris le temps de bien m'expliquer les différentes tâches dès le début, que ce soit pour la préparation des PC, l'utilisation des outils ou les procédures à suivre. Ils m'ont laissé de la place pour apprendre et m'ont fait confiance.</p>
+
+      <h1>Missions réalisées</h1>
+      <h2>1. Préparation et configuration de PC</h2>
+      <p>La préparation d'un PC commence par l'installation de l'image Windows (automatique au premier allumage), puis l'installation des applications via Mytech. Ensuite : nettoyage de la barre des tâches, activation du nettoyage disque hebdomadaire, ajout de Chrome/Outlook/Teams, configuration du navigateur et de la messagerie par défaut, installation des mises à jour via Dell Command Update, et connexion des comptes de l'utilisateur.</p>
+      <h2>2. Renvoi et mise en transit des anciens PC</h2>
+      <p>Signalement du PC comme étant en transit via une application de scan, commande de la boîte et de l'étiquette, dépôt dans le stock et notation sur l'ardoise.</p>
+      <h2>3. Aide technique et résolution de problèmes</h2>
+      <ul>
+        <li>PC bloqué sur la page d'accueil — réinstallation manuelle avec une clé boot</li>
+        <li>Pop-ups récurrentes et fenêtres qui s'ouvrent toutes seules</li>
+        <li>Connexions à distance défaillantes à cause des IP qui changent</li>
+        <li>Réglage d'imprimantes avec des problèmes de proxy ou d'adresse IP</li>
+        <li>Utilisation d'une clé USB Blanco pour remettre certains PC à zéro</li>
+      </ul>
+      <h2>4. Découverte de Power BI</h2>
+      <p>J'ai suivi une formation en 4 parties plus des exercices bonus sur Power BI. J'ai appris à réaliser des visualisations (graphiques, cartes), organiser des données et gérer les différents outils de l'interface.</p>
+      <h2>5. Autres interventions</h2>
+      <ul>
+        <li>Tour des imprimantes (niveaux d'encre, adresses IP)</li>
+        <li>Interventions dans le bâtiment Ampère (écrans, PC)</li>
+        <li>Installation de boîtiers de diffusion Bright-Sign</li>
+        <li>Suppression d'un bip d'erreur sur un onduleur dans la salle des serveurs</li>
+      </ul>
+
+      <h1>Analyse personnelle</h1>
+      <p>Ce stage m'a vraiment aidé à mieux comprendre le monde professionnel dans un service informatique. J'ai appris à configurer des PC seul, à gérer des imprévus, et même à expliquer des choses à d'autres. Frédéric et Florian m'ont dit « heureusement que tu étais là » — ça m'a montré que je participais réellement et pas seulement en observation.</p>
+
+      <h1>Conclusion</h1>
+      <p>Ce stage de 5 semaines m'a permis de découvrir le métier de technicien informatique, d'apprendre beaucoup de choses, et surtout de gagner en autonomie et en confiance dans un environnement sain. Je garde une très bonne expérience de ce stage, qui m'a apporté autant sur le plan technique que personnel.</p>
+    `
+  },
+  {
+    eyebrow: "Stage 2ème année · Janvier – Février 2026 · GE Vernova, Massy",
+    title: "Rapport de stage 2025–2026",
+    content: `
+      <h1>Introduction</h1>
+      <p>Dans le cadre de ma deuxième année de BTS SIO, j'ai effectué un stage de 7 semaines au sein de l'entreprise GE Vernova. Ce stage s'est déroulé du 05/01/2026 au 20/02/2026 sur le site de Massy.</p>
+      <p>Mon objectif était de découvrir davantage le fonctionnement d'un service informatique en entreprise, d'approfondir les connaissances acquises lors de mes précédents stages, et de continuer à progresser dans un vrai environnement professionnel.</p>
+
+      <h1>Présentation de l'entreprise</h1>
+      <h2>GE Vernova</h2>
+      <p>Historiquement fondée par Thomas Edison (1892), General Electric est une entreprise initialement créée pour fournir les équipements de production, transport et distribution électrique. La branche Vernova a été créée en 2024 pour se concentrer uniquement sur l'électricité, les énergies renouvelables et les systèmes de gestion de l'énergie.</p>
+      <p>GE Energy Power Conversion France est une SASU installée à Massy (91300), spécialisée dans l'ingénierie et les études techniques, avec un effectif de 1 100 à 1 199 salariés et un chiffre d'affaires de 821 M€ en 2024.</p>
+      <h2>L'équipe IT</h2>
+      <p>J'ai de nouveau été intégré à l'équipe informatique composée de Frédéric, Florian et leur responsable Jean-Baptiste Dejardin. Leurs responsabilités :</p>
+      <ul>
+        <li>Dépanner les utilisateurs sur leurs problèmes quotidiens</li>
+        <li>Préparer les PC pour les nouveaux arrivants ou pour les employés qui changent de PC (refresh)</li>
+        <li>Résoudre les problèmes informatiques du quotidien</li>
+        <li>Gérer les retours et envois de PC</li>
+        <li>S'occuper des imprimantes, boîtiers, écrans…</li>
+        <li>Intervenir sur les logiciels ou faire des mises à jour</li>
+      </ul>
+
+      <h1>Remerciements</h1>
+      <p>Je tiens à remercier Frédéric et Florian qui ont pris le temps de bien me former sur les différentes tâches dès le début. Ils m'ont laissé de la place pour apprendre, m'ont fait confiance, et m'ont toujours accompagné quand j'avais des questions. J'ai pu progresser rapidement et devenir plus à l'aise dans la relation client et les tâches quotidiennes.</p>
+
+      <h1>Missions réalisées</h1>
+      <h2>1. Préparation et configuration de PC</h2>
+      <p>La configuration d'un PC chez GE commence par un boot sur une clé contenant Windows 11 avec Mytech intégré, qui télécharge et installe automatiquement les logiciels nécessaires. Ensuite : nettoyage de la barre des tâches, activation du nettoyage disque hebdomadaire, ajout de Chrome/Outlook/Teams, configuration par défaut, barre des favoris Chrome avec lien Mytech, licence Box pour les nouveaux arrivants, mises à jour via Dell Command Update, et connexion des comptes utilisateurs.</p>
+      <h2>2. Renvoi et mise en transit des anciens PC</h2>
+      <p>Signalement du PC en transit via scan, commande de boîte et étiquette, dépôt en stock et notation sur l'ardoise de la salle de stockage.</p>
+      <h2>3. Aide technique et résolution de problèmes</h2>
+      <ul>
+        <li>PC bloqué sur la page d'accueil — réinstallation manuelle avec une clé boot</li>
+        <li>Pop-ups récurrentes et fenêtres qui s'ouvrent toutes seules</li>
+        <li>Connexions à distance défaillantes à cause des IP qui changent</li>
+        <li>Réglage d'imprimantes (proxy, adresse IP)</li>
+        <li>Utilisation d'une clé USB Blanco pour remettre des PC à zéro</li>
+        <li>PC qui ne s'éteint plus à cause d'une mise à jour récente à désinstaller</li>
+      </ul>
+      <h2>4. Découverte et approfondissement de Power BI</h2>
+      <p>J'ai participé à des projets internes et suivi une formation en 4 parties plus des exercices bonus sur Power BI. J'ai appris à réaliser des visualisations, organiser des données, gérer les outils de l'interface et suivre des projets concernant ce logiciel en interne.</p>
+      <h2>5. Autres interventions</h2>
+      <ul>
+        <li>Tour des imprimantes (niveaux d'encre, adresses IP suite au changement de bâtiment)</li>
+        <li>Interventions dans le bâtiment Ampère (écrans, PC)</li>
+        <li>Installation de boîtiers de diffusion Bright-Sign (branchement, étiquetage, test)</li>
+        <li>Suppression d'un bip d'erreur sur un onduleur dans la salle des serveurs</li>
+        <li>Encadrement d'un autre stagiaire pendant presque toute la durée du stage</li>
+      </ul>
+
+      <h1>Analyse personnelle</h1>
+      <p>Ce stage m'a vraiment aidé à mieux comprendre le monde professionnel dans un service informatique. J'ai pu voir ce que c'est que de travailler tous les jours, de gérer de vraies demandes, de suivre des procédures et de travailler en équipe. J'ai appris à configurer des PC seul, à gérer des imprévus en autonomie, et même à expliquer et former un autre stagiaire — ce qui témoigne de la confiance que l'équipe m'a accordée.</p>
+
+      <h1>Conclusion</h1>
+      <p>Ce stage de 7 semaines m'a permis d'approfondir le métier de technicien informatique, d'apprendre encore beaucoup de choses nouvelles, et surtout de confirmer et renforcer mon autonomie dans un environnement sain et exigeant. Je garde une très bonne expérience de ce stage, qui m'a apporté autant sur le plan technique que personnel.</p>
+    `
+  }
+];
+
+function openRapport(i) {
+  const r = rapports[i];
+  document.getElementById('rapport-eyebrow').textContent = r.eyebrow;
+  document.getElementById('rapport-panel-title').textContent = r.title;
+  document.getElementById('rapport-body').innerHTML = r.content;
+  document.getElementById('rapport-body').scrollTop = 0;
+  document.getElementById('rapport-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRapport() {
+  document.getElementById('rapport-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeRapportIfBg(e) {
+  if (e.target === document.getElementById('rapport-overlay')) closeRapport();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRapport(); closeModal(); } });
+</script>
+</body>
+</html>
